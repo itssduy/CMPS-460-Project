@@ -22,8 +22,6 @@
           <dd id="game-release" class="col-7"></dd>
           <dt class="col-5 text-muted fw-normal">Price</dt>
           <dd id="game-price" class="col-7 fw-semibold"></dd>
-          <dt class="col-5 text-muted fw-normal">Owned by</dt>
-          <dd id="game-popularity" class="col-7"></dd>
         </dl>
 
         <h2 class="h6 text-muted">Get it on</h2>
@@ -96,25 +94,12 @@
       tagBadges(game.tags) || '<span class="text-muted">No tags</span>';
   }
 
-  const SHOWN_OWNERS = 5;
-
-  async function renderOwners() {
-    const owners = await api("GET", `/api/games/${gameId}/owners`);
-    const links = owners.slice(0, SHOWN_OWNERS)
-      .map((owner) => `<a href="/users/${owner.user_id}/library" class="text-decoration-none">${escapeHtml(owner.username)}</a>`);
-    const extra = owners.length - SHOWN_OWNERS;
-    document.getElementById("game-popularity").innerHTML = owners.length === 0
-      ? '<span class="text-muted">No one yet</span>'
-      : links.join(", ") + (extra > 0 ? ` and ${extra} more` : "");
-  }
-
   async function load() {
     const [game, users] = await Promise.all([
       api("GET", `/api/catalog/${gameId}`),
       currentUser?.is_admin ? api("GET", "/api/users") : currentUser ? [currentUser] : [],
     ]);
     render(game);
-    await renderOwners();
     if (!currentUser) {
       libraryForm.innerHTML = '<span><a href="/login">Log in</a> to add this game to your library.</span>';
     } else if (!currentUser.is_admin) {
@@ -138,7 +123,6 @@
     try {
       await api("POST", `/api/users/${userId}/library`, { game_id: gameId });
       render(await api("GET", `/api/catalog/${gameId}`));
-      await renderOwners();
       alertBox.innerHTML = `
         <div class="alert alert-success alert-dismissible fade show" role="alert">
           Added to <a href="/users/${userId}/library" class="alert-link">${escapeHtml(username)}'s library</a>.

@@ -38,22 +38,3 @@ def get_player(user_id):
 
     return jsonify(dict(player))
 
-
-@players_bp.get("/games/<int:game_id>/owners")
-def list_owners(game_id):
-    connection = get_db()
-    try:
-        owners = connection.execute(
-            """
-            SELECT u.user_id, u.username
-            FROM library l
-            JOIN users u ON u.user_id = l.user_id
-            WHERE l.game_id = ?
-            ORDER BY l.created_at
-            """,
-            (game_id,),
-        ).fetchall()
-    finally:
-        connection.close()
-
-    return jsonify([dict(owner) for owner in owners])
