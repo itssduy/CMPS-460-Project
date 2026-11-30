@@ -129,11 +129,11 @@ INSERT INTO games (game_id, title, developer, publisher, release_date, price, or
     (93, 'Stellaris', 'Paradox Development Studio', 'Paradox Interactive', '2016-05-09', 49.99, NULL, 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/10564cf8d4fa657d16cf03f36a7eed0986af8434/header_alt_assets_15.jpg?t=1795442199', 281990),
     (94, 'XCOM® 2', 'Firaxis Games', '2K', '2016-02-04', 19.99, NULL, 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268500/header.jpg?t=1772813016', 268500),
     (95, 'Inscryption', 'Daniel Mullins Games', 'Devolver Digital', '2021-10-19', 19.99, NULL, 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1092790/header.jpg?t=1777572925', 1092790),
-    (96, 'Minecraft', 'Mojang Studios', 'Xbox Game Studios', '2011-11-18', 29.99, NULL, NULL, NULL),
-    (97, 'Roblox', 'Roblox Corporation', 'Roblox Corporation', '2006-09-01', 0.0, NULL, NULL, NULL),
-    (98, 'Fortnite', 'Epic Games', 'Epic Games', '2017-07-25', 0.0, NULL, NULL, NULL),
-    (99, 'League of Legends', 'Riot Games', 'Riot Games', '2009-10-27', 0.0, NULL, NULL, NULL),
-    (100, 'Valorant', 'Riot Games', 'Riot Games', '2020-06-02', 0.0, NULL, NULL, NULL);
+    (96, 'Minecraft', 'Mojang Studios', 'Xbox Game Studios', '2011-11-18', 29.99, NULL, 'https://assets.nintendo.com/image/upload/c_fill,g_north,w_920,h_430/q_auto/f_auto/store/software/switch/70010000000964/a28a81253e919298beab2295e39a56b7a5140ef15abdb56135655e5c221b2a3a', NULL),
+    (97, 'Roblox', 'Roblox Corporation', 'Roblox Corporation', '2006-09-01', 0.0, NULL, 'https://image.api.playstation.com/vulcan/ap/rnd/202603/0522/d655ff2c9c4cd687447f589fceba844446b324fc672202fc.png?w=920', NULL),
+    (98, 'Fortnite', 'Epic Games', 'Epic Games', '2017-07-25', 0.0, NULL, 'https://assets.nintendo.com/image/upload/c_fill,w_920,h_430/q_auto/f_auto/store/software/switch/70010000010192/6ae837a472a4f1ddc5ea70307dabe3c51a1cd649b505a00de15d3ae744cd828d', NULL),
+    (99, 'League of Legends', 'Riot Games', 'Riot Games', '2009-10-27', 0.0, NULL, 'https://wallpapercat.com/w/full/c/b/1/902700-3840x2160-desktop-4k-league-of-legends-logo-background.jpg#contain', NULL),
+    (100, 'Valorant', 'Riot Games', 'Riot Games', '2020-06-02', 0.0, NULL, 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/12/mixcollage-25-dec-2024-12-14-am-6922.jpg?q=70&fit=crop&w=920&h=430&dpr=1', NULL);
 
 INSERT INTO game_tags (game_id, tag_id) VALUES
     (1, 1),
